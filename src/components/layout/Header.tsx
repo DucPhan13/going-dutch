@@ -18,8 +18,8 @@ export default function Header({ title, showBack = false, backTo = '/', headerAc
   return (
     <header className="app-header-safe sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl">
       <div className="w-full px-4 sm:px-6">
-        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="flex h-16 items-center md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-1 items-center gap-3 md:flex-none">
             {showBack && (
               <Link to={backTo}>
                 <Button
@@ -39,7 +39,7 @@ export default function Header({ title, showBack = false, backTo = '/', headerAc
             <NavLink to="/friends" className="app-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground">{t('friends')}</NavLink>
             <NavLink to="/activity" className="app-nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground">{t('activity')}</NavLink>
           </nav>
-          <div className="flex shrink-0 items-center justify-self-end gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2">
             <div
               aria-label={t('language')}
               className="language-switch inline-flex items-center p-0.5 text-xs font-semibold"
