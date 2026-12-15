@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import Header from './Header';
+import DonationFooter from './DonationFooter';
 import { CircleDollarSign, House, Users } from 'lucide-react';
 import { usePreferences } from '@/contexts/PreferencesContext';
 
@@ -25,6 +26,7 @@ export default function Layout({ children, title, showBack, backTo, headerAction
       <main className="dashboard-ledger flex-1 relative z-0 px-4 py-6 pb-28 sm:px-6 sm:py-8 sm:pb-10 page-enter">
         <div className="app-content-rail">{children}</div>
       </main>
+      <DonationFooter />
       <nav className="mobile-nav-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-2 backdrop-blur md:hidden" aria-label="Primary navigation">
         <div className="mx-auto flex max-w-md items-center justify-between">
           {navItems.map(({ to, label, icon: Icon }) => (

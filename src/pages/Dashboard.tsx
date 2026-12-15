@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ArrowRight, CircleDollarSign, Plus, ShieldCheck, Wifi } from 'lucide-react';
+import { ArrowRight, Plus, ShieldCheck, Wifi } from 'lucide-react';
 import { usePreferences } from '@/contexts/PreferencesContext';
 
 const Dashboard = () => {
@@ -49,11 +49,10 @@ const Dashboard = () => {
       <section className="collection-page-header">
         <div className="min-w-0">
           <h1 className="page-title">{t('yourGroups')}</h1>
-          <p className="page-description mt-3 text-muted-foreground">{t('localFirstSplitTool')}</p>
         </div>
-        <Button onClick={() => navigate('/create-group')} className="app-button-primary h-11 shrink-0 gap-2">
+        {groups.length > 0 && <Button onClick={() => navigate('/create-group')} className="app-button-primary h-11 shrink-0 gap-2">
           <Plus className="h-4 w-4" />{t('newGroup')}
-        </Button>
+        </Button>}
       </section>
 
       <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
@@ -118,13 +117,10 @@ const Dashboard = () => {
           </section>
         ) : (
           <section className="app-surface px-6 py-10 sm:px-10 sm:py-12" aria-labelledby="first-group-title">
-            <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-end">
+            <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_max-content] sm:items-end">
               <div>
-                <div className="icon-tile mb-6 grid h-12 w-12 place-items-center">
-                  <CircleDollarSign className="h-6 w-6 text-muted-foreground" />
-                </div>
                 <h3 id="first-group-title" className="max-w-md text-2xl font-semibold tracking-tight text-foreground">{t('firstGroupTitle')}</h3>
-                <p className="mt-3 max-w-xl text-muted-foreground">{t('firstGroupBody')}</p>
+                <p className="mt-3 text-muted-foreground lg:whitespace-nowrap">{t('firstGroupBody')}</p>
                 <Button onClick={() => navigate('/create-group')} className="app-button-primary mt-6 gap-2">
                   <Plus className="h-4 w-4" />{t('createFirstGroup')}
                 </Button>
@@ -133,7 +129,7 @@ const Dashboard = () => {
                 {[t('firstGroupStepOne'), t('firstGroupStepTwo'), t('firstGroupStepThree')].map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-muted-foreground">
                     <span className="amount grid h-5 w-5 shrink-0 place-items-center rounded-full border border-border text-xs text-foreground">{index + 1}</span>
-                    <span>{step}</span>
+                    <span className="sm:whitespace-nowrap">{step}</span>
                   </li>
                 ))}
               </ol>

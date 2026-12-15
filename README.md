@@ -51,6 +51,18 @@ Going Dutch is installable as a PWA. Open it online once so the app shell is cac
 - View activity, balances, and suggested payments.
 - Record payments when the group settles up.
 - Receive a nearby transfer with six single-digit code inputs that support auto-advance, backspace, and full-code paste.
+- Optionally support development with a personal MoMo QR code; it never affects access or bill-splitting data.
+
+## Voluntary MoMo support
+
+The floating **Buy me a coffee** action appears only after the QR image for the active theme loads. It opens a QR-only MoMo transfer dialog; support is voluntary and Going Dutch remains free.
+
+To replace the QR codes, overwrite both assets with authentic personal MoMo receiving QR exports while keeping their names:
+
+- `public/asset/donation/momo-qr-light.png`
+- `public/asset/donation/momo-qr-dark.png`
+
+Verify both images scan successfully before release.
 
 ## Run locally
 

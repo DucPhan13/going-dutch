@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { usePreferences } from "@/contexts/PreferencesContext";
+import DonationFooter from "@/components/layout/DonationFooter";
 
 const NotFound = () => {
   const location = useLocation();
@@ -17,7 +18,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4">
       <div className="noise-overlay" aria-hidden="true" />
       <div className="relative z-0 text-center animate-fade-in">
         <h1 className="text-7xl font-bold mb-4 text-foreground tracking-tight">404</h1>
@@ -29,6 +30,7 @@ const NotFound = () => {
           </Button>
         </Link>
       </div>
+      <DonationFooter />
     </div>
   );
 };
