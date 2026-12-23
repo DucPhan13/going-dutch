@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-23 — Share split fixes and simplified split options
+
+### Fixed
+
+- Fixed "By shares" calculations dropping untouched participants to 0 shares instead of defaulting them to 1 share, both on form submission and when calculating balances for existing expenses with partial `splitValues`.
+- Excluded unchecked participants from split validation, totals, and saved `splitValues` across share, percentage, and exact-amount modes.
+- Added validation for negative share values and zero-total share splits, while preserving explicit `0` shares for covered participants.
+- Prevented clicks on the share input or its unit label from toggling the participant checkbox off, and widened split inputs so unit labels do not overlap numbers.
+
+### Changed
+
+- Pre-filled selected participants with `1` share when switching to "By shares" or adding participants, with live per-person VND previews and split totals in the expense form.
+- Removed the duplicate "Unequally" (`weight`) split option from the expense form; existing expenses saved with `splitType: "unequal"` continue to calculate identically and open under "By shares" when edited.
+
 ## 2026-12-16 — Voluntary MoMo support and onboarding refinements
 
 ### Added
